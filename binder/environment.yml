@@ -50,7 +50,7 @@ dependencies:
   - star
   - salmon
   - samtools
-  - bedtoolsx
+  - bedtools
   - qualimap
   - subread         # inclut featureCounts
 
