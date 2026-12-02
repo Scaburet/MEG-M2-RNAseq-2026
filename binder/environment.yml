@@ -1,8 +1,11 @@
-name: MEG-M1-A2B-2026
-# d'après l'env `template-R-SC-2026`
+name: MEG-M2-RNAseq-2026
+# d'après l'env `MEG-M1-A2B-2026`
 # adapté de Scaburet/template-R-SC-2026, qui est le template ok pour avoir Rstudio sur uracile après maj Plasma
-# Ajout des outils bash utilisés pour le pipeline RNAseq de l'UE A2B du M1 MEG - UPC
-# 10/07/2026
+# Ajout des outils bash et R utilisés pour le pipeline RNAseq de du module M2 RNAseq analysis du MEG - UPC
+# 2/12/2026
+# Principe : tout ce qui existe sur conda-forge / bioconda est installe par conda
+# (binaires precompiles, resolution de dependances coherente, build rapide).
+# Bioconductor 3.22 <-> R 4.5 : ne pas changer r-base sans revoir les paquets bioconductor-*.
 
 channels:
   - conda-forge
@@ -22,11 +25,9 @@ dependencies:
   - nbresuse
   - libgomp
   
-  # Jupyter archive
-  # https://github.com/jupyterlab-contrib/jupyter-archive
+  # Jupyter archive, https://github.com/jupyterlab-contrib/jupyter-archive
   - jupyter-archive
-  # JupyterLab git
-  # https://github.com/jupyterlab/jupyterlab-git
+  # JupyterLab git, https://github.com/jupyterlab/jupyterlab-git
   - jupyterlab-git
 
   # Bash environment
@@ -40,40 +41,64 @@ dependencies:
   - pip
   - pip:
     - watermark
-    # - man-db
 
-  # For the M1 A2B course (unix part)
+  # For the M2 RNAseq course (unix part, from bioconda)
+  - coreutils        # md5sum
   - fastqc
   - multiqc
   - fastp
   - star
   - salmon
   - samtools
+  - bedtoolsx
   - qualimap
-  - subread
+  - subread         # inclut featureCounts
 
 
   # R environment (version for Ubuntu 24.04)
   - r-irkernel
-  - r-base>=4
+  - r-base>=4      # si plantage, mettre r-base=4.5
 
-  # R packages for the M1 A2B course:
-  - r-essentials                  
-  - r-tidyverse                                       
-  - r-markdown
-  - r-rcpp
-  - r-readxl
-  - r-writexl
-  - r-openxlsx
+  # R packages for the M2 RNAseq course:
+  - r-essentials 
+  - r-biocManager                 # Bioconductor package manager
+  - r-tidyverse    # inclut ggplot2, stringr, magrittr, readxl, dplyr, tidyr, readr, purrr   
+
+  - r-data.table
+  - r-matrixstats
+  - r-rcolorbrewer
+  - r-corrplot
   - r-factominer
   - r-factoextra
-  - r-rcolorbrewer 
+  - r-ggfortify
+  - r-ggnewscale
+  - r-ggrepel
+  - r-pheatmap
+  - r-markdown
+  - r-knitr
+    #- r-knitr attention si pose problème
+  - r-rmarkdown
+    #- r-rmarkdown attention si pose problème
+  - r-rcpp
+  - r-writexl
+  - r-openxlsx
   - r-dt
-  - r-corrplot
   - r-rpart
   - r-rpart.plot
-  - r-biocManager                 # Bioconductor package manager
-  - r-pheatmap
-  #- r-knitr
-  #- r-rmarkdown
+
+
+    # --- Bioconductor 3.22 (bioconda) ---
+  - bioconductor-biocgenerics
+  - bioconductor-genomicranges
+  - bioconductor-summarizedexperiment
+  - bioconductor-biomart
+  - bioconductor-phyloseq
+  - bioconductor-deseq2
+  - bioconductor-affy
+  - bioconductor-vsn
+  - bioconductor-complexheatmap
+  - bioconductor-clusterprofiler
+  - bioconductor-enrichplot
+  - bioconductor-reactomepa
+  - bioconductor-org.mm.eg.db
   
