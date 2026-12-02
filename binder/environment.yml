@@ -57,7 +57,8 @@ dependencies:
 
   # R environment (version for Ubuntu 24.04)
   - r-irkernel
-  - r-base>=4      # si plantage, mettre r-base=4.5
+  - r-base>=4      # si plantage, mettre r-base=4.5 
+  # (warning pendant construction env : "package ‘S4Vectors’ was built under R version 4.5.3 ") 
 
   # R packages for the M2 RNAseq course:
   - r-essentials 
