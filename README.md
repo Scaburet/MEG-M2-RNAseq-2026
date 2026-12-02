@@ -1,19 +1,19 @@
-# UE A2B - Environnement mis à jour pour 2026
+# Module M2 RNAseq Analysis - Environnement mis à jour pour 2026
 
 M1 du Magistère de Génétique - Université Paris Cité.  
 UE A2B - Environnement bash et R pour toutes les étapes d'une analyse RNAseq   
--> apprentissage Unix   
--> quality check, processing, mapping de reads RNAseq paired-end  
--> apprentissage R   
+ 
+-> quality check, processing, mapping de reads RNAseq paired-end    
 -> Comptage des reads, analyse exploratoire des données RNAseq  
 -> analyse différentielle et enrichissement  
--> initiation à l'usage de l'IA en biologie   
+-> intégration multiomique
+ 
 
 ## Try it on Binder
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/Scaburet/M1-MEG-A2B-unix-2026/master?urlpath=%2Flab/) Jupyter + R kernel
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/Scaburet/MEG-M2-RNAseq-2026/master?urlpath=%2Flab/) Jupyter + R kernel
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/Scaburet/M1-MEG-A2B-unix-2026/master?urlpath=rstudio) RStudio
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/Scaburet/MEG-M2-RNAseq-2026/master?urlpath=rstudio) RStudio
 
 
 ## Structure of the repo
